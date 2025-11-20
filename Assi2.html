@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="calculator-container">
+    <h1>Interactive Calculator</h1>
+    <div class="calculator-section">
+      <h2>Standard Arithmetic Operations</h2>
+      <div class="input-group">
+        <input type="number" id="num1" placeholder="First Number">
+        <select id="operation">
+          <option value="add">+</option>
+          <option value="subtract">-</option>
+          <option value="multiply">×</option>
+          <option value="divide">÷</option>
+        </select>
+        <input type="number" id="num2" placeholder="Second Number">
+        <button onclick="calculateArithmetic()">=</button>
+      </div>
+      <div id="arithmeticResult" class="result"></div>
+    </div>
+    <div class="calculator-section">
+      <h2>Temperature Conversion</h2>
+      <div class="input-group">
+        <input type="text" id="celsius" placeholder="Enter temperature">
+        <button onclick="convertTemperature()">Convert</button>
+      </div>
+      <div id="tempResult" class="result"></div>
+
+    </div>
+    <div class="calculator-section">
+      <h2>Currency Converter</h2>
+      <div class="input-group">
+        <input type="number" id="amount" placeholder="Amount">
+        <select id="currencyFrom">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="INR">INR</option>
+        </select>
+        <select id="currencyTo">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="INR">INR</option>
+        </select>
+        <button onclick="convertCurrency()">Convert</button>
+      </div>
+      <div id="currencyResult" class="result"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

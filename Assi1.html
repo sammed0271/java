@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f0f4f6;
+      font-family: 'Arial', sans-serif;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 512px;
+      padding: 32px;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-heading {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    .form-desription {
+      font-size: 16px;
+      color: #4b5563;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #374151;
+      background-color: #f9fafb;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 12px;
+      background-color: #3b82f6;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 12px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .message-container {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .success-message {
+      color: #10b981;
+    }
+
+    .fail-message {
+      color: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="w-full max-w-md bg-white rounded-xl shadow-md border border-gray-400 p-8">
+    <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">Student Registration</h1>
+    <form id="registration-form" class="space-y-4">
+      <div class="form-field">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" class="form-input">
+        <span id="nameError" class="error-message"></span>
+      </div>
+      <div class="form-field">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" class="form-input">
+        <span id="emailError" class="error-message"></span>
+      </div>
+      <div class="form-field">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g., 1234567890" class="form-input">
+        <span id="phoneError" class="error-message"></span>
+      </div>
+      <div class="form-field">
+        <label for="dob" class="form-label">Date of Birth</label>
+        <input type="date" id="dob" name="dob" class="form-input">
+        <span id="dobError" class="error-message"></span>
+      </div>
+      <button type="submit" class="submit-button">
+        Register
+      </button>
+      <div id="message" class="message-container"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('registration-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // Clear previous error messages
+      document.getElementById('nameError').textContent = '';
+      document.getElementById('emailError').textContent = '';
+      document.getElementById('phoneError').textContent = '';
+      document.getElementById('dobError').textContent = '';
+      document.getElementById('message').textContent = '';
+      document.getElementById('message').className = 'message-container';
+      let isValid = true;
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const dob = document.getElementById('dob').value;
+      const namePattern = /^[a-zA-Z\s]+$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^\d{10}$/;
+      const dobPattern = /^\d{4}-\d{2}-\d{2}$/;
+      if (!name) {
+        document.getElementById('nameError').textContent = 'Full Name is required.';
+        isValid = false;
+      } else if (!namePattern.test(name)) {
+        document.getElementById('nameError').textContent = 'Full Name can only contain letters and spaces.';
+        isValid = false;
+      }
+      if (!email) {
+        document.getElementById('emailError').textContent = 'Email Address is required.';
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+        isValid = false;
+      }
+      if (!phone) {
+        document.getElementById('phoneError').textContent = 'Phone Number is required.';
+        isValid = false;
+      } else if (!phonePattern.test(phone)) {
+        document.getElementById('phoneError').textContent = 'Phone Number must be 10 digits.';
+        isValid = false;
+      }
+      if (!dob) {
+        document.getElementById('dobError').textContent = 'Date of Birth is required.';
+        isValid = false;
+      } else if (!dobPattern.test(dob)) {
+        document.getElementById('dobError').textContent = 'Please enter a valid date in YYYY-MM-DD format.';
+        isValid = false;
+      }
+      if (isValid) {
+        document.getElementById('message').textContent = 'Registration successful!';
+        document.getElementById('message').classList.add('success-message');
+        document.getElementById('registration-form').reset();
+      } else {
+        document.getElementById('message').textContent = 'Please fix the errors above and try again.';
+        document.getElementById('message').classList.add('fail-message');
+      }
+    });
+
+  </script>
+</body>
+
+</html>

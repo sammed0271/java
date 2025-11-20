@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="title">Student Registration Form</h2>
+
+        <form id="regForm" action="RegisterServlet" method="post">
+
+            <div class="form-group">
+                <label for="roll_no">Roll Number:</label>
+                <input type="text" id="roll_no" name="roll_no" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fname">First Name:</label>
+                <input type="text" id="fname" name="fname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name:</label>
+                <input type="text" id="lname" name="lname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ac_year">Academic Year:</label>
+                <select id="ac_year" name="ac_year">
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                    <option value="Final Year">Final Year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="inline-options">
+                    <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Qualification:</label>
+                <div class="inline-options">
+                    <label><input type="checkbox" name="qualification[]" value="SSC"> SSC</label>
+                    <label><input type="checkbox" name="qualification[]" value="HSC"> HSC</label>
+                    <label><input type="checkbox" name="qualification[]" value="Diploma"> Diploma</label>
+                    <label><input type="checkbox" name="qualification[]" value="BE"> BTech</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
